@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="GlytchX - Play 70+ unblocked games anywhere. School, office, home. No restrictions."/>
+  <title>GlytchX – Play Anything. Anywhere.</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="logo"><span class="glitch" data-text="GlytchX">GlytchX</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-glow-3"></div>
+  <div class="scanlines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎮 70+ FREE UNBLOCKED GAMES</div>
+    <h1 class="hero-title glitch" data-text="GlytchX">GlytchX</h1>
+    <p class="hero-tagline">Play Anything. Anywhere.</p>
+    <p class="hero-sub">No sign-up. No downloads. No restrictions. Works at school, office & home.</p>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="🔍  Search games..." oninput="filterGames()"/>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">70+</span><span class="stat-label">Games</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">9</span><span class="stat-label">Categories</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ scroll to play</div>
+</section>
+
+<section class="categories-section">
+  <div class="container">
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-btn active" onclick="filterCat('all',this)">⚡ All</button>
+      <button class="cat-btn" onclick="filterCat('action',this)">⚔️ Action</button>
+      <button class="cat-btn" onclick="filterCat('arcade',this)">🕹️ Arcade</button>
+      <button class="cat-btn" onclick="filterCat('puzzle',this)">🧩 Puzzle</button>
+      <button class="cat-btn" onclick="filterCat('racing',this)">🏎️ Racing</button>
+      <button class="cat-btn" onclick="filterCat('sports',this)">🏀 Sports</button>
+      <button class="cat-btn" onclick="filterCat('multiplayer',this)">👥 .io Games</button>
+      <button class="cat-btn" onclick="filterCat('clicker',this)">👆 Clicker</button>
+      <button class="cat-btn" onclick="filterCat('adventure',this)">🗺️ Adventure</button>
+      <button class="cat-btn" onclick="filterCat('card',this)">🃏 Card</button>
+    </div>
+  </div>
+</section>
+
+<section class="games-section">
+  <div class="container">
+    <h2 class="section-title" id="sectionTitle">⚡ All Games</h2>
+    <div class="games-grid" id="gamesGrid"></div>
+    <p class="no-results" id="noResults" style="display:none;">No games found. Try a different search!</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo glitch" data-text="GlytchX">GlytchX</div>
+    <p class="footer-tag">Play Anything. Anywhere.</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer-copy">© 2025 GlytchX. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize(){ W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+function initParticles(){
+  particles = [];
+  for(let i=0;i<90;i++){
+    particles.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*1.5+0.3,
+      vx:(Math.random()-0.5)*0.35, vy:(Math.random()-0.5)*0.35,
+      alpha:Math.random()*0.5+0.2,
+      color:Math.random()>0.5?'0,245,255':'191,0,255'
+    });
+  }
+}
+function drawGrid(){
+  ctx.strokeStyle='rgba(0,245,255,0.035)';
+  ctx.lineWidth=1;
+  for(let x=0;x<W;x+=55){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=55){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+}
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  drawGrid();
+  for(let i=0;i<particles.length;i++){
+    let p=particles[i];
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.color},${p.alpha})`;ctx.fill();
+    for(let j=i+1;j<particles.length;j++){
+      let q=particles[j];
+      let dx=p.x-q.x, dy=p.y-q.y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(0,245,255,${0.07*(1-d/110)})`;
+        ctx.lineWidth=0.5;ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animate);
+}
+window.addEventListener('resize',()=>{resize();initParticles();});
+resize();initParticles();animate();
+</script>
+</body>
+</html>

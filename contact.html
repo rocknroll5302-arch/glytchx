@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – GlytchX</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo"><span class="glitch" data-text="GlytchX">GlytchX</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="static-page">
+  <h1>Contact Us</h1>
+  <p>Got a suggestion, found a broken game, or want to request a new one? We'd love to hear from you.</p>
+  <form class="contact-form" action="https://formspree.io/f/mjgaqlgn" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <input type="text" name="subject" placeholder="Subject (e.g. Game Request, Bug Report)" />
+    <textarea name="message" placeholder="Your message..." required></textarea>
+    <button type="submit">SEND MESSAGE</button>
+  </form>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo glitch" data-text="GlytchX">GlytchX</div>
+    <p class="footer-tag">Play Anything. Anywhere.</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a
